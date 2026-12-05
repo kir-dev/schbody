@@ -24,7 +24,9 @@ jobs:
           node-version: 26
 
       - name: Enable Corepack
-        run: corepack enable
+        run: |
+          npm install -g corepack
+          corepack enable
 
       - name: Use Yarn v4
         run: corepack prepare yarn@4.6.0 --activate
@@ -48,7 +50,9 @@ jobs:
           node-version: 26
 
       - name: Enable Corepack
-        run: corepack enable
+        run: |
+          npm install -g corepack
+          corepack enable
 
       - name: Use Yarn v4
         run: corepack prepare yarn@4.6.0 --activate
@@ -75,10 +79,12 @@ jobs:
           node-version: 26
 
       - name: Enable Corepack
-        run: corepack enable
+        run: |
+          npm install -g corepack
+          corepack enable
 
       - name: Use Yarn v4
-        run: corepack prepare yarn@4.5.1 --activate
+        run: corepack prepare yarn@4.6.0 --activate
 
       - name: Install dependencies
         run: yarn install

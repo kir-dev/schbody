@@ -6,6 +6,9 @@ ENV NODE_ENV=development
 # Set the working directory inside the container
 WORKDIR /app
 
+# Node 26 no longer bundles Corepack by default
+RUN npm install -g corepack && corepack enable
+
 # Copy package.json and yarn.lock to the container
 COPY package.json ./
 
@@ -25,6 +28,9 @@ ENV NODE_ENV=production
 
 # Set the working directory inside the container
 WORKDIR /app
+
+# Node 26 no longer bundles Corepack by default
+RUN npm install -g corepack && corepack enable
 
 # Copy the built application from the previous stage
 COPY --from=build /app/dist ./dist
