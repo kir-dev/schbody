@@ -9,4 +9,5 @@ yarn-error.log*
 /apps/frontend/.env
 
 .env
-/.yarn
+/.yarn/*
+!/.yarn/patches

@@ -5,11 +5,12 @@
   "author": "Kir-Dev",
   "license": "MIT",
   "private": true,
+  "packageManager": "yarn@4.6.0",
   "scripts": {
     "dev": "NODE_OPTIONS='--inspect' next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint 'src/**/*.{ts,tsx}'"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -55,7 +56,7 @@
     "js-cookie": "^3.0.5",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.471.1",
-    "next": "15.4.8",
+    "next": "16.5.0",
     "react": "19.0.0",
     "react-day-picker": "8.10.1",
     "react-dom": "19.0.0",
@@ -70,14 +71,17 @@
     "xlsx": "^0.18.5",
     "zod": "^3.24.1"
   },
+  "engines": {
+    "node": ">=26.0.0"
+  },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.0.10",
     "@types/file-saver": "^2",
     "@types/js-cookie": "^3.0.6",
-    "@types/node": "^20.17.12",
+    "@types/node": "^26.6.11",
     "@types/react": "19.0.10",
     "@types/react-dom": "19.0.4",
-    "eslint-config-next": "15.4.8",
+    "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "5.2.1",
     "eslint-plugin-simple-import-sort": "^12.1.1",

@@ -1,10 +1,13 @@
 # Stage 1: Build the application
 # Use the official Node.js LTS (Long Term Support) image as the base image
-FROM node:20-alpine AS build
+FROM node:26-alpine AS build
 ENV NODE_ENV=development
 
 # Set the working directory inside the container
 WORKDIR /app
+
+# Node 26 no longer bundles Corepack by default
+RUN npm install -g corepack && corepack enable
 
 # Copy package.json and yarn.lock to the container
 COPY package.json ./
@@ -20,11 +23,14 @@ RUN yarn prisma generate
 RUN yarn build
 
 # Stage 2: Create a lightweight container with the built application
-FROM node:20-alpine AS production
+FROM node:26-alpine AS production
 ENV NODE_ENV=production
 
 # Set the working directory inside the container
 WORKDIR /app
+
+# Node 26 no longer bundles Corepack by default
+RUN npm install -g corepack && corepack enable
 
 # Copy the built application from the previous stage
 COPY --from=build /app/dist ./dist
