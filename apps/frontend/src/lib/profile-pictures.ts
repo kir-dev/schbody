@@ -20,7 +20,7 @@ export const exportProfilePictures = async (userIds?: string[]) => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(objectUrl);
-  } catch (error) {
+  } catch {
     toast({
       title: 'Hiba',
       description: 'A profilképek exportálása nem sikerült.',

@@ -3,15 +3,25 @@ import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import reactPlugin from 'eslint-plugin-react';
+import reactHooksPlugin from 'eslint-plugin-react-hooks';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default [
   {
-    ignores: ['**/.eslintrc.js', 'eslint.config.mjs'],
+    ignores: [
+      '**/.eslintrc.js',
+      'eslint.config.mjs',
+      '.next/**',
+      'node_modules/**',
+      'next.config.ts',
+      'postcss.config.mjs',
+    ],
   },
   {
+    files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
       '@next/next': nextPlugin,
     },
@@ -21,8 +31,17 @@ export default [
     },
   },
   {
+    files: ['**/*.{ts,tsx}'],
     plugins: {
       '@typescript-eslint': typescriptEslintPlugin,
+      react: reactPlugin,
+      'react-hooks': reactHooksPlugin,
+    },
+
+    settings: {
+      react: {
+        version: 'detect',
+      },
     },
 
     languageOptions: {
@@ -37,6 +56,8 @@ export default [
     },
 
     rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'no-html-link-for-pages': 'off',
       'react/react-in-jsx-scope': 'off',
       'react/hook-use-state': 'error',
