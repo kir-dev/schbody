@@ -1591,7 +1591,7 @@ __metadata:
     "@types/archiver": "npm:^7.0.0"
     "@types/express": "npm:^5.0.0"
     "@types/multer": "npm:^1.4.12"
-    "@types/node": "npm:^20.17.12"
+    "@types/node": "npm:^26.6.11"
     archiver: "npm:^7.0.1"
     class-transformer: "npm:^0.5.1"
     class-validator: "npm:^0.14.1"
@@ -1652,7 +1652,7 @@ __metadata:
     "@tiptap/starter-kit": "npm:^2.11.2"
     "@types/file-saver": "npm:^2"
     "@types/js-cookie": "npm:^3.0.6"
-    "@types/node": "npm:^20.17.12"
+    "@types/node": "npm:^26.6.11"
     "@types/react": "npm:19.0.10"
     "@types/react-dom": "npm:19.0.4"
     add: "npm:^2.0.6"
@@ -3815,12 +3815,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^20.17.12":
-  version: 20.17.12
-  resolution: "@types/node@npm:20.17.12"
+"@types/node@npm:^26.6.11":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
   dependencies:
-    undici-types: "npm:~6.19.2"
-  checksum: 10c0/340b65a11e4486e597163991532a08e525beee40f082cf73dc830c060426fa9ea8690a4e3931d91375e946816a884d6140d96e99ac048b51f280f21cc70d22ed
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
   languageName: node
   linkType: hard
 
@@ -12833,6 +12833,13 @@ __metadata:
   version: 6.19.8
   resolution: "undici-types@npm:6.19.8"
   checksum: 10c0/078afa5990fba110f6824823ace86073b4638f1d5112ee26e790155f481f2a868cc3e0615505b6f4282bdf74a3d8caad715fd809e870c2bb0704e3ea6082f344
+  languageName: node
+  linkType: hard
+
+"undici-types@npm:~8.9.0":
+  version: 8.9.0
+  resolution: "undici-types@npm:8.9.0"
+  checksum: 10c0/51c712c20c087368f62c6fc0f2bc49fa76bfe5dec28ff01584bb677ff29b0622569783c02d43e151143808c48c0503f804093bd2c491b10f2a830138034cb451
   languageName: node
   linkType: hard
 
